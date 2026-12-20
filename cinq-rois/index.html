@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Cinq Rois</title>
+<meta name="claude:search" content="Feuille de score pour le jeu de cartes Les Cinq Rois : onze tours de 3 à 13 cartes, avec le joker propre à chaque tour. On saisit les points de chaque joueur, directement ou en touchant les cartes restées en main, et le classement se met à jour. Une grande carte blanche sur fond rouge montre le tour en cours. Aussi appelé compteur de points, marqueur de score ou carnet de scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160a0d);--ink:light-dark(#1d1012,#f6ecec);--soft:light-dark(#6b585b,#bba7aa);--red:light-dark(#a3122a,#5e0b19);--pad:light-dark(#fff,#221115);--line:light-dark(#ecdcdf,#3b2228);--btn:light-dark(#f4e9eb,#2f1a1f);--gold:light-dark(#a87300,#f0b429);--hi:light-dark(#fff3d6,#3a2a0a);--err:light-dark(#a3122a,#ff8a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--red);color:#fff}
+h1{font:700 clamp(32px,5vw,48px)/1.05 Cinzel,Georgia,serif;margin:0}
+h2{font:700 clamp(22px,3vw,28px)/1.1 Cinzel,Georgia,serif;margin:0 0 16px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:clamp(20px,3vw,36px)}
+.top p{margin:4px 0 0;opacity:.85}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid transparent;padding:0 14px;cursor:pointer;background:var(--btn);color:var(--ink);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ghost{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+.main{background:var(--red);color:#fff;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stage{display:grid;grid-template-columns:minmax(110px,230px) minmax(0,1fr);gap:clamp(16px,3vw,28px);align-items:center}
+svg.card{width:100%;height:auto;display:block;overflow:visible}
+.kick{font-size:15px;opacity:.85;margin:0}
+.big{font:700 clamp(28px,4vw,40px)/1.1 Cinzel,Georgia,serif;margin:4px 0 10px}
+.facts{margin:0;padding:0;list-style:none}
+.facts li{padding:2px 0}
+.facts b{font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin-top:24px}
+.steps span{height:38px;display:grid;place-items:center;border-radius:6px;background:rgba(255,255,255,.12);font-size:13px;font-weight:700}
+.steps .done{background:rgba(255,255,255,.34)}
+.steps .now{background:#fff;color:#a3122a}
+.note{font-size:14px;opacity:.85;margin:14px 0 0}
+.pad{background:var(--pad);color:var(--ink);border-radius:16px;padding:clamp(16px,2.5vw,28px);box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.pad h2{margin-bottom:4px}
+.sub{color:var(--soft);font-size:15px;margin:0 0 8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 84px auto auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.who{font-weight:700;overflow-wrap:anywhere}
+.who small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:0 8px;border-radius:99px;background:var(--hi);color:var(--gold);margin-left:6px;vertical-align:2px}
+.row input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;text-align:right;background:var(--bg);font-weight:700}
+.row input.bad{border-color:var(--err)}
+.row button{padding:0 10px}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.go .main{min-height:48px;padding:0 22px}
+.msg{color:var(--err);font-size:15px;margin:0}
+.win{font:700 clamp(26px,3.5vw,36px)/1.15 Cinzel,Georgia,serif;margin:8px 0 16px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar .n{font:700 20px Cinzel,Georgia,serif;color:var(--soft)}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.bar .t span{overflow-wrap:anywhere}
+.bar .track{height:12px;border-radius:6px;background:var(--line);margin-top:4px;overflow:hidden}
+.bar .fill{height:100%;border-radius:6px;background:var(--red)}
+.bar.lead .fill{background:var(--gold)}
+.bar .v{font:700 26px/1 Cinzel,Georgia,serif;text-align:right;min-width:3ch}
+.bar.lead .v,.bar.lead .n{color:var(--gold)}
+.gap{font-size:13px;color:var(--soft);font-weight:400}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:0;border-bottom:1px solid var(--line);text-align:center;height:46px}
+thead th{font-weight:700;padding:0 8px;white-space:nowrap}
+tbody th{text-align:left;padding:4px 12px 4px 0;font-weight:600;white-space:nowrap;position:sticky;left:0;background:var(--bg)}
+tbody th small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+td button{width:100%;height:44px;background:transparent;border-radius:6px;font-weight:600;padding:0 8px}
+td button:hover{background:var(--btn)}
+tr.cur th,tr.cur td{background:var(--hi)}
+td.z{color:var(--gold);font-weight:700}
+td .dim{color:var(--soft);font-size:13px}
+tfoot td,tfoot th{font:700 20px Cinzel,Georgia,serif;border-bottom:0;height:56px}
+tfoot th{text-align:left;position:sticky;left:0;background:var(--bg)}
+tfoot td.lead{color:var(--gold)}
+.ppl{display:grid;gap:8px}
+.pp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.pp input,.add input,select{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);width:100%}
+.add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+.vals{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.vals li{border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.vals b{font-family:Cinzel,Georgia,serif}
+.rules p{margin:0 0 10px;max-width:68ch}
+dialog{border:0;border-radius:18px;padding:clamp(16px,3vw,28px);width:min(520px,calc(100vw - 24px));background:var(--pad);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(20,5,8,.55)}
+dialog h2{font-size:22px;margin-bottom:4px}
+.dv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:12px 0}
+.dv input{height:56px;font:700 32px Cinzel,Georgia,serif;text-align:right;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg)}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.keys button{height:56px;display:grid;place-items:center;line-height:1.1;padding:0}
+.keys b{font:700 20px Cinzel,Georgia,serif}
+.keys small{font-size:13px;color:var(--soft);font-weight:600}
+.keys .w{background:var(--hi)}
+.keys .w small,.keys .w b{color:var(--gold)}
+.chips{min-height:28px;display:flex;flex-wrap:wrap;gap:4px;margin:10px 0;font-size:14px;color:var(--soft)}
+.chips span{background:var(--btn);border-radius:6px;padding:2px 8px;color:var(--ink);font-weight:600}
+.dl{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok{background:var(--red);color:#fff}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr) 70px auto auto;gap:6px}.row button{padding:0 8px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <div><h1>Les Cinq Rois</h1><p>Compteur de points, onze tours, le plus petit total gagne</p></div>
+   <div class="acts">
+    <button class="ghost" id="undo" type="button">Annuler</button>
+    <button class="ghost" id="copy" type="button">Copier les scores</button>
+    <button class="ghost" id="new" type="button">Nouvelle partie</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <div class="stage">
+     <svg class="card" viewBox="0 0 200 280" aria-hidden="true">
+      <rect x="22" y="14" width="170" height="250" rx="16" fill="#000" opacity=".22" transform="rotate(7 107 139)"/>
+      <g transform="rotate(7 100 140)"><rect x="14" y="8" width="172" height="252" rx="16" fill="#6e0a1a"/><rect x="24" y="18" width="152" height="232" rx="10" fill="none" stroke="#e7b84a" stroke-width="2" opacity=".7"/><path d="M100 60 L150 134 L100 208 L50 134 Z" fill="none" stroke="#e7b84a" stroke-width="2" opacity=".55"/></g>
+      <rect x="10" y="16" width="176" height="256" rx="16" fill="#000" opacity=".25"/>
+      <rect x="4" y="8" width="176" height="256" rx="16" fill="#fffdf8"/>
+      <rect x="4" y="8" width="176" height="256" rx="16" fill="none" stroke="#e9dccd" stroke-width="2"/>
+      <path d="M180 40 V248 A16 16 0 0 1 164 264 H40 Z" fill="#f1e8dc" opacity=".55"/>
+      <text id="c1" x="22" y="48" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="28" fill="#a3122a">7</text>
+      <text id="c2" x="162" y="224" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="28" fill="#a3122a" transform="rotate(180 162 224)">7</text>
+      <g transform="translate(-8 0)">
+       <path d="M58 146 L48 82 L82 114 L100 66 L118 114 L152 82 L142 146 Z" fill="#e0a516"/>
+       <path d="M100 66 L118 114 L152 82 L142 146 L100 146 Z" fill="#b97f00" opacity=".55"/>
+       <rect x="56" y="146" width="88" height="18" rx="4" fill="#b97f00"/>
+       <rect x="56" y="146" width="88" height="5" rx="2" fill="#f3c74e"/>
+       <circle cx="48" cy="80" r="7" fill="#a3122a"/><circle cx="100" cy="62" r="8" fill="#a3122a"/><circle cx="152" cy="80" r="7" fill="#a3122a"/>
+       <circle cx="78" cy="155" r="4" fill="#a3122a"/><circle cx="100" cy="155" r="4" fill="#a3122a"/><circle cx="122" cy="155" r="4" fill="#a3122a"/>
+      </g>
+      <text id="c3" x="92" y="232" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="56" fill="#1d1012">7</text>
+     </svg>
+     <div>
+      <p class="kick" id="kick">Tour 5 sur 11</p>
+      <p class="big" id="big">Les 7 sont jokers</p>
+      <ul class="facts" id="facts"></ul>
+     </div>
+    </div>
+    <div class="steps" id="steps" aria-label="Avancement des tours"></div>
+    <p class="note" id="ex" hidden>Partie d'exemple déjà commencée : touchez « Nouvelle partie » pour lancer la vôtre.</p>
+   </div>
+   <div class="pad" id="pad"></div>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="in two">
+  <div>
+   <h2>Classement</h2>
+   <div class="bars" id="bars"></div>
+  </div>
+  <div>
+   <h2>Feuille de score</h2>
+   <p class="sub">Touchez un score déjà validé pour le corriger.</p>
+   <div class="scroll"><table id="sheet"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+ <div class="in two">
+  <div>
+   <h2>Joueurs</h2>
+   <div class="ppl" id="ppl"></div>
+   <form class="add" id="addf"><input id="addn" placeholder="Nom du joueur" maxlength="20" autocomplete="off" aria-label="Nom du nouveau joueur"><button type="submit">Ajouter</button></form>
+   <label for="d0">Premier donneur</label>
+   <select id="d0"></select>
+  </div>
+  <div class="rules">
+   <h2>Valeur des cartes en main</h2>
+   <ul class="vals">
+    <li><b>3 à 10</b> : leur valeur</li>
+    <li><b>Valet</b> : 11</li>
+    <li><b>Dame</b> : 12</li>
+    <li><b>Roi</b> : 13</li>
+    <li><b>Joker du tour</b> : 20</li>
+    <li><b>Joker</b> : 50</li>
+   </ul>
+   <p style="margin-top:16px">Au tour 1, on distribue 3 cartes et les 3 sont jokers ; à chaque tour, une carte de plus et le joker monte d'un rang, jusqu'au tour 11 où l'on a 13 cartes et où les rois sont jokers.</p>
+   <p>Le joueur qui pose toute sa main marque 0. Les autres posent ce qu'ils peuvent pendant leur dernier tour, puis comptent les cartes qui leur restent. La donne passe au joueur suivant à chaque tour.</p>
+  </div>
+ </div>
+</section>
+
+<dialog id="dlg">
+ <form method="dialog" id="dform">
+  <h2 id="dt">Points</h2>
+  <p class="sub" id="ds"></p>
+  <div class="dv"><input id="dv" inputmode="numeric" autocomplete="off" aria-label="Points"><button type="button" id="dclr">Effacer</button></div>
+  <div class="keys" id="keys"></div>
+  <div class="chips" id="chips"></div>
+  <div class="dl"><button type="button" id="dpop">Retirer la dernière</button><button type="button" id="dno">Fermer</button><button type="submit" class="ok" id="dok">Valider</button></div>
+ </form>
+</dialog>
+
+<dialog id="cfm">
+ <h2>Nouvelle partie ?</h2>
+ <p class="sub">Les scores actuels sont effacés, les joueurs restent. Le bouton Annuler permet de revenir en arrière.</p>
+ <div class="dl"><button type="button" id="cno">Garder la partie</button><button type="button" class="ok" id="cyes">Recommencer</button></div>
+</dialog>
+
+<script>
+{
+const L=['3','4','5','6','7','8','9','10','V','D','R'];
+const W=['les 3','les 4','les 5','les 6','les 7','les 8','les 9','les 10','les valets','les dames','les rois'];
+const KEY='cinqrois.v1';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>Array.from({length:11},()=>[]);
+const sample=()=>{const sc=blank();[[0,9,21,13],[17,0,8,24],[12,30,0,19],[0,26,14,55]].forEach((r,i)=>sc[i]=r);return{players:['Léa','Hugo','Inès','Malo'],sc,r:4,d0:0,draft:{},ex:true}};
+let S,hist=[],ctx=null,chips=[];
+
+const n=()=>S.players.length;
+const dealer=r=>n()?(S.d0+r)%n():0;
+const tot=p=>{let t=0;for(let r=0;r<S.r;r++)t+=+(S.sc[r][p]??0);return t};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const push=()=>{hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();$('undo').disabled=false};
+const order=()=>S.players.map((_,p)=>p).sort((a,b)=>tot(a)-tot(b));
+
+function hero(){
+ const r=Math.min(S.r,10),done=S.r>=11;
+ for(const i of['c1','c2','c3'])$(i).textContent=L[r];
+ $('kick').textContent=done?'Partie terminée':`Tour ${r+1} sur 11`;
+ $('big').textContent=done?'Les rois ont parlé':`${W[r][0].toUpperCase()+W[r].slice(1)} sont jokers`;
+ const d=dealer(r);
+ $('facts').innerHTML=done?`<li>${S.r} tours joués</li>`:
+  `<li><b>${r+3} cartes</b> par joueur</li><li>Joker du tour : <b>20 points</b></li>`+
+  (n()?`<li>Donne : <b>${esc(S.players[d])}</b></li><li>Commence : <b>${esc(S.players[(d+1)%n()])}</b></li>`:'');
+ $('steps').innerHTML=L.map((l,i)=>`<span class="${i<S.r?'done':i===S.r?'now':''}" title="Tour ${i+1}">${l}</span>`).join('');
+ $('ex').hidden=!S.ex;
+}
+
+function pad(){
+ if(S.r>=11){
+  const o=order(),w=o[0];
+  $('pad').innerHTML=`<h2>Fin de partie</h2><p class="win">${n()?`${esc(S.players[w])} gagne avec ${tot(w)} points`:''}</p>`+
+   o.map((p,i)=>`<div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span class="who">${i+1}. ${esc(S.players[p])}</span><b>${tot(p)}</b></div>`).join('')+
+   `<div class="go"><button class="main" id="again" type="button">Rejouer avec les mêmes joueurs</button></div>`;
+  $('again').onclick=()=>{push();fresh()};
+  return;
+ }
+ const r=S.r,d=dealer(r);
+ $('pad').innerHTML=`<h2>Points du tour ${r+1}</h2><p class="sub">Saisissez les points, touchez « Sorti » pour celui qui a tout posé, ou « Cartes » pour compter la main.</p>`+
+  S.players.map((nm,p)=>`<div class="row"><span class="who">${esc(nm)}${p===d?'<span class="tag">donne</span>':''}<small id="pv${p}"></small></span>`+
+   `<input id="e${p}" data-p="${p}" inputmode="numeric" autocomplete="off" aria-label="Points de ${esc(nm)}" value="${esc(S.draft[p]??'')}">`+
+   `<button type="button" data-z="${p}">Sorti</button><button type="button" data-k="${p}">Cartes</button></div>`).join('')+
+  `<div class="go"><button class="main" id="val" type="button">Valider le tour ${r+1}</button><p class="msg" id="msg"></p></div>`;
+ S.players.forEach((_,p)=>prev(p));
+ $('val').onclick=validate;
+}
+function prev(p){
+ const el=$('pv'+p);if(!el)return;
+ const v=S.draft[p],t=tot(p);
+ el.textContent=/^\d+$/.test(v??'')?`total ${t} → ${t+ +v}`:`total ${t}`;
+}
+function validate(){
+ const miss=[];const vals=S.players.map((_,p)=>{const v=String(S.draft[p]??'').trim();const ok=/^\d+$/.test(v);$('e'+p).classList.toggle('bad',!ok);if(!ok)miss.push(S.players[p]);return +v});
+ if(!n()){$('msg').textContent='Ajoutez au moins un joueur.';return}
+ if(miss.length){$('msg').textContent=`Il manque les points de ${miss.join(', ')}.`;return}
+ push();S.sc[S.r]=vals;S.r++;S.draft={};commit();
+}
+
+function bars(){
+ const o=order(),max=Math.max(1,...o.map(tot)),best=n()?tot(o[0]):0;
+ $('bars').innerHTML=n()?o.map((p,i)=>{const t=tot(p);return`<div class="bar${t===best?' lead':''}"><span class="n">${i+1}</span><div><div class="t"><span>${esc(S.players[p])}</span><span class="gap">${t===best?(S.r?'en tête':''):'+'+(t-best)}</span></div><div class="track"><div class="fill" style="width:${Math.max(2,t/max*100)}%"></div></div></div><span class="v">${t}</span></div>`}).join(''):'<p class="sub">Aucun joueur pour l\'instant.</p>';
+}
+
+function sheet(){
+ const o=order(),best=n()?tot(o[0]):0;
+ let h=`<thead><tr><th style="text-align:left;padding-left:0">Tour</th>${S.players.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>`;
+ for(let r=0;r<11;r++){
+  h+=`<tr class="${r===S.r?'cur':''}"><th>${r+1}<small>${r+3} cartes · joker ${L[r]}${r===S.r?' · en cours':''}</small></th>`;
+  h+=S.players.map((_,p)=>{
+   if(r<S.r){const v=S.sc[r][p];return`<td class="${v===0?'z':''}"><button type="button" data-r="${r}" data-p="${p}" aria-label="Corriger ${esc(S.players[p])}, tour ${r+1}">${v??'·'}</button></td>`}
+   return'<td></td>';
+  }).join('')+'</tr>';
+ }
+ h+=`</tbody><tfoot><tr><th>Total</th>${S.players.map((_,p)=>`<td class="${S.r&&tot(p)===best?'lead':''}">${tot(p)}</td>`).join('')}</tr></tfoot>`;
+ $('sheet').innerHTML=h;
+}
+
+function ppl(){
+ $('ppl').innerHTML=S.players.map((nm,p)=>`<div class="pp"><input id="pn${p}" data-p="${p}" value="${esc(nm)}" maxlength="20" aria-label="Nom du joueur ${p+1}"><button type="button" data-x="${p}" aria-label="Retirer ${esc(nm)}">Retirer</button></div>`).join('');
+ $('d0').innerHTML=S.players.map((nm,p)=>`<option value="${p}"${p===S.d0?' selected':''}>${esc(nm)}</option>`).join('');
+}
+
+function render(all){hero();pad();bars();sheet();if(all)ppl();$('undo').disabled=!hist.length}
+function commit(all){save();render(all)}
+function fresh(){S.sc=blank();S.r=0;S.draft={};S.ex=false;commit(true)}
+
+/* Dialog */
+function openDlg(r,p){
+ ctx={r,p};chips=[];
+ const rr=Math.min(r,10);
+ $('dt').textContent=`${S.players[p]}, tour ${r+1}`;
+ $('ds').textContent=`${rr+3} cartes, ${W[rr]} sont jokers et valent 20.`;
+ const cur=r===S.r?S.draft[p]:S.sc[r][p];
+ $('dv').value=cur??'';
+ $('keys').innerHTML=L.map((l,i)=>{const w=i===rr,v=w?20:i+3;return`<button type="button" class="${w?'w':''}" data-v="${v}" data-l="${l}"><b>${l}</b><small>${v} pts</small></button>`}).join('')+
+  `<button type="button" data-v="50" data-l="Joker"><b>J</b><small>Joker 50</small></button>`;
+ drawChips();
+ $('dlg').showModal();
+}
+function drawChips(){$('chips').innerHTML=chips.length?chips.map(c=>`<span>${esc(c.l)}</span>`).join(''):'Touchez les cartes restées en main.'}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;chips.push({l:b.dataset.l,v});$('dv').value=(+$('dv').value||0)+v;drawChips()});
+$('dpop').onclick=()=>{const c=chips.pop();if(c){$('dv').value=Math.max(0,(+$('dv').value||0)-c.v)}drawChips()};
+$('dclr').onclick=()=>{chips=[];$('dv').value='0';drawChips()};
+$('dno').onclick=()=>$('dlg').close();
+$('dform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=String($('dv').value).trim();
+ if(!/^\d+$/.test(v)){$('dv').focus();return}
+ const{r,p}=ctx;
+ if(r===S.r){S.draft[p]=v;const el=$('e'+p);if(el){el.value=v;el.classList.remove('bad')}prev(p);save()}
+ else{push();S.sc[r][p]=+v;commit()}
+ $('dlg').close();
+});
+
+/* Events */
+$('pad').addEventListener('input',e=>{const p=e.target.dataset.p;if(p==null)return;S.draft[p]=e.target.value.replace(/\D/g,'');if(e.target.value!==S.draft[p])e.target.value=S.draft[p];e.target.classList.remove('bad');prev(+p);save()});
+$('pad').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){const nx=$('e'+(+e.target.dataset.p+1));nx?nx.focus():validate()}});
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.z!=null){const p=+b.dataset.z;S.draft[p]='0';$('e'+p).value='0';$('e'+p).classList.remove('bad');prev(p);save()}
+ if(b.dataset.k!=null)openDlg(S.r,+b.dataset.k);
+});
+$('sheet').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(b)openDlg(+b.dataset.r,+b.dataset.p)});
+$('ppl').addEventListener('input',e=>{const p=e.target.dataset.p;if(p==null)return;S.players[p]=e.target.value;save();render();$('d0').options[p]&&($('d0').options[p].textContent=e.target.value)});
+$('ppl').addEventListener('focusin',e=>{if(e.target.matches('input'))push()});
+$('ppl').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;const p=+b.dataset.x;push();
+ S.players.splice(p,1);S.sc.forEach(r=>r.splice(p,1));
+ const d={};Object.keys(S.draft).forEach(k=>{k=+k;if(k<p)d[k]=S.draft[k];else if(k>p)d[k-1]=S.draft[k]});S.draft=d;
+ if(S.d0>=n())S.d0=0;commit(true)});
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('addn').value.trim();if(!v)return;if(n()>=8){$('addn').value='';return}push();S.players.push(v);$('addn').value='';commit(true);$('addn').focus()});
+$('d0').addEventListener('change',e=>{push();S.d0=+e.target.value;commit()});
+$('undo').onclick=()=>{const s=hist.pop();if(!s)return;S=JSON.parse(s);commit(true)};
+$('new').onclick=()=>$('cfm').showModal();
+$('cno').onclick=()=>$('cfm').close();
+$('cyes').onclick=()=>{push();fresh();$('cfm').close()};
+$('copy').onclick=async()=>{
+ const o=order();
+ const txt=`Les Cinq Rois, ${S.r>=11?'partie terminée':`après ${S.r} tour${S.r>1?'s':''}`}\n`+o.map((p,i)=>`${i+1}. ${S.players[p]} : ${tot(p)}`).join('\n')+'\n\n'+
+  'Tour\t'+S.players.join('\t')+'\n'+S.sc.slice(0,S.r).map((r,i)=>`${i+1}\t`+S.players.map((_,p)=>r[p]??'').join('\t')).join('\n');
+ const b=$('copy');
+ try{await navigator.clipboard.writeText(txt);b.textContent='Copié'}catch(e){b.textContent='Copie refusée'}
+ setTimeout(()=>b.textContent='Copier les scores',1800);
+};
+
+function start(d){
+ let ls=null;try{ls=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ S=(d&&d.S)||ls||sample();hist=(d&&d.hist)||[];
+ if(!Array.isArray(S.sc)||S.sc.length!==11)S.sc=blank();
+ S.draft=S.draft||{};
+ render(true);
+}
+window.claude?.hot?.snapshot?.(()=>({S,hist}));
+const h=window.claude?.hot;
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
