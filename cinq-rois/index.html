@@ -218,11 +218,11 @@ dialog h2{font-size:22px;margin-bottom:4px}
 {
 const L=['3','4','5','6','7','8','9','10','V','D','R'];
 const W=['les 3','les 4','les 5','les 6','les 7','les 8','les 9','les 10','les valets','les dames','les rois'];
-const KEY='cinqrois.v1';
+const KEY='cinqrois.v2';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blank=()=>Array.from({length:11},()=>[]);
-const sample=()=>{const sc=blank();[[0,9,21,13],[17,0,8,24],[12,30,0,19],[0,26,14,55]].forEach((r,i)=>sc[i]=r);return{players:['Léa','Hugo','Inès','Malo'],sc,r:4,d0:0,draft:{},ex:true}};
+const sample=()=>({v:2,players:['Stephanie','Gabriel','Sophie','Olympe','Olivier','Skander','Flavie'],sc:blank(),r:0,d0:0,draft:{},ex:false});
 let S,hist=[],ctx=null,chips=[];
 
 const n=()=>S.players.length;
@@ -301,7 +301,7 @@ function ppl(){
 
 function render(all){hero();pad();bars();sheet();if(all)ppl();$('undo').disabled=!hist.length}
 function commit(all){save();render(all)}
-function fresh(){S.sc=blank();S.r=0;S.draft={};S.ex=false;commit(true)}
+function fresh(){S.v=2;S.sc=blank();S.r=0;S.draft={};S.ex=false;commit(true)}
 
 /* Dialog */
 function openDlg(r,p){
@@ -362,7 +362,7 @@ $('copy').onclick=async()=>{
 
 function start(d){
  let ls=null;try{ls=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- S=(d&&d.S)||ls||sample();hist=(d&&d.hist)||[];
+ S=(d&&d.S&&d.S.v===2&&d.S)||(ls&&ls.v===2&&ls)||sample();hist=(d&&d.hist)||[];
  if(!Array.isArray(S.sc)||S.sc.length!==11)S.sc=blank();
  S.draft=S.draft||{};
  render(true);
