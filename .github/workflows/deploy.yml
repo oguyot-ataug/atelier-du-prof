@@ -38,12 +38,24 @@ jobs:
         uses: actions/checkout@v5
         with:
           path: adp
+      # Depuis le 21/11/2026, atelier-des-maths est PRIVÉ : le jeton de ce dépôt ne peut plus le lire.
+      # Secret MATHS_TOKEN = jeton « fine-grained » limité au dépôt atelier-des-maths, Contents : lecture seule.
+      - name: Accès au code du site (dépôt privé)
+        env:
+          T: ${{ secrets.MATHS_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then
+            echo "::error::Secret MATHS_TOKEN absent : le dépôt atelier-des-maths est privé. Créer un jeton fine-grained (dépôt atelier-des-maths seulement, Contents : Read-only) et l'enregistrer dans Settings > Secrets and variables > Actions de ce dépôt."
+            exit 1
+          fi
       - name: Code du site (L'Atelier des Maths)
         uses: actions/checkout@v5
         with:
           repository: oguyot-ataug/atelier-des-maths
           ref: main
           path: maths
+          token: ${{ secrets.MATHS_TOKEN }}
+          persist-credentials: false
       - name: Quelque chose a-t-il changé depuis la dernière publication ?
         id: version
         run: |
