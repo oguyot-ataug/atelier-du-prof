@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"L'Atelier du Prof","url":"https://adp.latelieraugmente.fr/","inLanguage":"fr","publisher":{"@type":"Organization","name":"L'Atelier Augmenté","url":"https://www.latelieraugmente.fr/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"L'Atelier du Prof","url":"https://adp.latelieraugmente.fr/","inLanguage":"fr"}</script>
 <style>
   :root{
     --bleu:#1F5FA8; --bleu-fonce:#173F70; --orange:#F29A1F; --orange-fonce:#C9700A; --turquoise:#1AA3B3;
@@ -139,7 +139,7 @@
       <a href="#outils">Les outils</a>
       <a href="#matieres">Toutes les matières</a>
       <a href="#prevenu">Être prévenu</a>
-      <a class="btn btn-plein" href="/">Se connecter</a>
+      <a class="btn btn-plein" href="/?connexion">Se connecter</a>
     </nav>
   </div>
 </header>
@@ -254,15 +254,15 @@
       </div>
       <label>Un message <span class="petit" style="display:inline;">(facultatif : l'outil qui vous intéresse le plus…)</span><textarea id="fMessage" rows="3"></textarea></label>
       <button class="btn btn-orange" type="submit">Être prévenu</button>
-      <p class="petit">Votre messagerie s'ouvre avec le message prêt à envoyer à contact@latelieraugmente.fr. Votre adresse ne sert qu'à vous prévenir.</p>
+      <p class="petit">Votre messagerie s'ouvre avec le message prêt à envoyer à contact@latelierdesmaths.fr. Votre adresse ne sert qu'à vous prévenir.</p>
     </form>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>L'Atelier du Prof est une création de <a href="https://www.latelieraugmente.fr" target="_blank" rel="noopener">L'Atelier Augmenté</a>.</span>
-    <span><a href="mailto:contact@latelieraugmente.fr">contact@latelieraugmente.fr</a> · <a href="https://www.latelieraugmente.fr/mentions.html" target="_blank" rel="noopener">Mentions légales</a></span>
+    <span>L'Atelier du Prof est édité par Olivier Guyot, à titre personnel. Il est gratuit.</span>
+    <span><a href="mailto:contact@latelierdesmaths.fr">contact@latelierdesmaths.fr</a> · <a href="/#/mentions-legales">Mentions légales</a></span>
   </div>
 </footer>
 
@@ -275,7 +275,7 @@
     const niveaux = [...document.querySelectorAll('#fNiveaux input:checked')].map(x => x.value).join(', ') || 'non précisés';
     const msg = document.getElementById('fMessage').value.trim();
     const corps = `Bonjour,\n\nJe souhaite être prévenu(e) de l'ouverture de L'Atelier du Prof.\n\nMatière : ${matiere}\nNiveaux : ${niveaux}\nAdresse : ${email}${msg ? `\n\nMessage : ${msg}` : ''}\n`;
-    location.href = 'mailto:contact@latelieraugmente.fr?subject=' + encodeURIComponent("L'Atelier du Prof : " + matiere) + '&body=' + encodeURIComponent(corps);
+    location.href = 'mailto:contact@latelierdesmaths.fr?subject=' + encodeURIComponent("L'Atelier du Prof : " + matiere) + '&body=' + encodeURIComponent(corps);
   });
 </script>
 </body>

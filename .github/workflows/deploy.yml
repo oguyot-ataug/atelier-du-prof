@@ -99,12 +99,28 @@ jobs:
           s = re.sub(r'<meta property="og:image" content="[^"]*">', '<meta property="og:image" content="https://adp.latelieraugmente.fr/img/og-image.png">', s, count=1)
           s = re.sub(r'<link rel="icon"[^>]*>', '<link rel="icon" type="image/png" href="assets/adp/favicon-64.png">', s, count=1)
           s = re.sub(r'<script type="application/ld\+json">.*?</script>', '', s, flags=re.S)
+          # Visiteur sans session (aucune clé « sb-…-auth-token ») sur l'adresse nue : la page de présentation, légère.
+          # « /?connexion » (bouton Se connecter de /decouvrir/) ouvre la connexion de l'application.
+          redir = ("<script>(function(){try{var h=location.hash,q=location.search;"
+                   "if(/connexion/.test(q)){history.replaceState(null,'','/'+h);addEventListener('load',function(){setTimeout(function(){window.adpConnexion&&adpConnexion()},600)});return}"
+                   "if(q||(h&&h!=='#'&&h!=='#/'))return;"
+                   "for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)||''))return}"
+                   "location.replace('/decouvrir/')}catch(e){}})();</script>")
+          s = s.replace('<head>', '<head>' + redir, 1)
           open(p, 'w', encoding='utf-8').write(s)
           PY
           printf 'User-agent: *\nAllow: /\nSitemap: https://adp.latelieraugmente.fr/sitemap.xml\n' > _site/robots.txt
           printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://adp.latelieraugmente.fr/</loc></url>\n<url><loc>https://adp.latelieraugmente.fr/decouvrir/</loc></url>\n</urlset>\n' > _site/sitemap.xml
           echo adp.latelieraugmente.fr > _site/CNAME
           cp version.txt _site/version-adp.txt
+      # Comme sur le site des maths : les ~560 scripts regroupés en une vingtaine de blocs (sinon la page met longtemps à s'afficher).
+      # En cas d'échec, le site part tel quel.
+      - name: Regroupement des scripts
+        if: steps.version.outputs.publier == 'true'
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/bundle" acorn@8.14.0
+          NODE_PATH="$RUNNER_TEMP/bundle/node_modules" node maths/tools/bundle.js _site
       - name: Configuration de Pages
         if: steps.version.outputs.publier == 'true'
         uses: actions/configure-pages@v6
