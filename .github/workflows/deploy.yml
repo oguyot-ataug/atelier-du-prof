@@ -81,7 +81,8 @@ jobs:
           sed -e 's#src="img/#src="/img/#g' -e 's#href="img/#href="/img/#g' -e 's#content="https://adp.latelieraugmente.fr/"#content="https://adp.latelieraugmente.fr/decouvrir/"#' \
               -e 's#<link rel="canonical" href="https://adp.latelieraugmente.fr/">#<link rel="canonical" href="https://adp.latelieraugmente.fr/decouvrir/">#' \
               adp/index.html > _site/decouvrir/index.html
-          cp -r adp/img _site/img
+          # Le site des maths a déjà un dossier img/ : copier le CONTENU (sinon tout part dans img/img/, logo absent de /decouvrir/).
+          mkdir -p _site/img && cp -r adp/img/. _site/img/
           # Ce que voient les moteurs de recherche et les réseaux sociaux sur la page d'accueil.
           python3 - <<'PY'
           import re
